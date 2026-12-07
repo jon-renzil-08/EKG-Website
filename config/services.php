@@ -37,7 +37,7 @@ return [
   ],
 
   'worklist' => [
-    'url' => env('WORKLIST_URL', 'http://192.168.34.66:8081/create-worklist'),
+    'url' => env('WORKLIST_URL', 'http://localhost:8081/create-worklist'),
     'auto' => env('WORKLIST_AUTO', true),
   ],
 
