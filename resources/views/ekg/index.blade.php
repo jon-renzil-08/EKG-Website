@@ -23,22 +23,33 @@
                                 <label for="patientCodeFilter" class="form-label mb-1 fw-semibold">
                                     Filter ID Pasien
                                 </label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <form method="GET" action="{{ url()->current() }}" class="mb-0">
+                                        <select id="patientCodeFilter" name="patient_code" class="form-select"
+                                            style="width: 200px;" onchange="this.form.submit()">
 
-                                <form method="GET" action="{{ url()->current() }}" class="mb-0">
-                                    <select id="patientCodeFilter" name="patient_code" class="form-select"
-                                        style="width: 200px;" onchange="this.form.submit()">
+                                            <option value="">Semua ID Pasien</option>
 
-                                        <option value="">Semua ID Pasien</option>
+                                            @foreach ($patientCodes as $patientCode)
+                                                <option value="{{ $patientCode }}"
+                                                    {{ request('patient_code') == $patientCode ? 'selected' : '' }}>
+                                                    {{ $patientCode }}
+                                                </option>
+                                            @endforeach
 
-                                        @foreach ($patientCodes as $patientCode)
-                                            <option value="{{ $patientCode }}"
-                                                {{ request('patient_code') == $patientCode ? 'selected' : '' }}>
-                                                {{ $patientCode }}
-                                            </option>
-                                        @endforeach
+                                        </select>
 
-                                    </select>
-                                </form>
+                                    </form>
+                                    
+                                    @if (request('patient_code'))
+                                        <a href="{{ url()->current() }}" class="btn btn-outline-secondary"
+                                            title="Reset Filter">
+                                            <i class="fas fa-undo me-1"></i>
+                                            Reset
+                                        </a>
+                                    @endif
+
+                                </div>
                             </div>
 
                             <!-- Search -->
