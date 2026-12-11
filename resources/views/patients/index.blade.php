@@ -5,17 +5,17 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="card-header d-flex justify-content-between align-items-end flex-wrap gap-3">
 
                         <!-- Title -->
-                        <div class="d-flex align-items-center">
+                        <div>
                             <h3 class="mb-0">
                                 <i class="fas fa-users me-2"></i>
                                 Daftar Pasien
                             </h3>
                         </div>
 
-                        <!-- Filter & Action -->
+                        <!-- Filter & Actions -->
                         <div class="d-flex align-items-end gap-3 flex-wrap">
 
                             <!-- Filter Status EKG -->
@@ -25,8 +25,9 @@
                                 </label>
 
                                 <form method="GET" action="{{ url()->current() }}" class="mb-0">
-                                    <select id="statusFilter" name="status" class="form-select" style="min-width: 180px; "
+                                    <select id="statusFilter" name="status" class="form-select" style="width: 200px;"
                                         onchange="this.form.submit()">
+
                                         <option value="">Semua Status</option>
 
                                         <option value="selesai" {{ request('status') == 'selesai' ? 'selected' : '' }}>
@@ -36,6 +37,7 @@
                                         <option value="antrian" {{ request('status') == 'antrian' ? 'selected' : '' }}>
                                             Dalam Antrian
                                         </option>
+
                                     </select>
                                 </form>
                             </div>
@@ -47,8 +49,9 @@
                                 </label>
 
                                 <div class="input-group" style="width: 300px;">
+
                                     <span class="input-group-text bg-white">
-                                        <i class="fas fa-search text-muted"></i>
+                                        <i class="fas fa-search text-muted" id="searchIcon"></i>
                                     </span>
 
                                     <input type="text" id="searchInput" class="form-control border-start-0"
@@ -59,13 +62,15 @@
                                             <i class="fas fa-times"></i>
                                         </a>
                                     @endif
+
                                 </div>
                             </div>
+
                             <!-- Tambah Pasien -->
                             <div>
                                 <label class="form-label mb-1">&nbsp;</label>
 
-                                <a href="{{ route('patients.create') }}" class="btn btn-primary d-block">
+                                <a href="{{ route('patients.create') }}" class="btn btn-primary">
                                     <i class="fas fa-plus me-2"></i>
                                     Tambah Pasien
                                 </a>
