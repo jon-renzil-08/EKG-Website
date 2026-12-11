@@ -5,21 +5,66 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h3><i class="fas fa-heartbeat me-2"></i>Daftar Hasil EKG Pasien</h3>
-                        <div class="d-flex gap-2">
-                            <div class="input-group" style="width: 300px;">
-                                <span class="input-group-text bg-white">
-                                    <i class="fas fa-search text-muted" id="searchIcon"></i>
-                                </span>
-                                <input type="text" id="searchInput" class="form-control border-start-0"
-                                    placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
-                                @if (request('search'))
-                                    <a href="{{ route('ekg.index') }}" class="btn btn-outline-secondary">
-                                        <i class="fas fa-times"></i>
-                                    </a>
-                                @endif
+                    <div class="card-header d-flex justify-content-between align-items-end flex-wrap gap-3">
+
+                        <!-- Title -->
+                        <div>
+                            <h3 class="mb-0">
+                                <i class="fas fa-heartbeat me-2"></i>
+                                Daftar Hasil EKG Pasien
+                            </h3>
+                        </div>
+
+                        <!-- Filters & Search -->
+                        <div class="d-flex align-items-end gap-3 flex-wrap">
+
+                            <!-- Filter Patient Code -->
+                            <div>
+                                <label for="patientCodeFilter" class="form-label mb-1 fw-semibold">
+                                    Filter ID Pasien
+                                </label>
+
+                                <form method="GET" action="{{ url()->current() }}" class="mb-0">
+                                    <select id="patientCodeFilter" name="patient_code" class="form-select"
+                                        style="width: 200px;" onchange="this.form.submit()">
+
+                                        <option value="">Semua ID Pasien</option>
+
+                                        @foreach ($patientCodes as $patientCode)
+                                            <option value="{{ $patientCode }}"
+                                                {{ request('patient_code') == $patientCode ? 'selected' : '' }}>
+                                                {{ $patientCode }}
+                                            </option>
+                                        @endforeach
+
+                                    </select>
+                                </form>
                             </div>
+
+                            <!-- Search -->
+                            <div>
+                                <label for="searchInput" class="form-label mb-1 fw-semibold">
+                                    Pencarian
+                                </label>
+
+                                <div class="input-group" style="width: 300px;">
+
+                                    <span class="input-group-text bg-white">
+                                        <i class="fas fa-search text-muted" id="searchIcon"></i>
+                                    </span>
+
+                                    <input type="text" id="searchInput" class="form-control border-start-0"
+                                        placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
+
+                                    @if (request('search'))
+                                        <a href="{{ route('ekg.index') }}" class="btn btn-outline-secondary">
+                                            <i class="fas fa-times"></i>
+                                        </a>
+                                    @endif
+
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                     <div class="card-body">
