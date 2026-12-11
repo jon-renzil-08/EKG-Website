@@ -40,7 +40,7 @@
                                         </select>
 
                                     </form>
-                                    
+
                                     @if (request('patient_code'))
                                         <a href="{{ url()->current() }}" class="btn btn-outline-secondary"
                                             title="Reset Filter">
@@ -65,7 +65,7 @@
                                     </span>
 
                                     <input type="text" id="searchInput" class="form-control border-start-0"
-                                        placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
+                                        placeholder="Cari Nama Pasien" value="{{ request('search') }}">
 
                                     @if (request('search'))
                                         <a href="{{ route('ekg.index') }}" class="btn btn-outline-secondary">

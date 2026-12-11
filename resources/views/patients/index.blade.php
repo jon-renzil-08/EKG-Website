@@ -20,7 +20,7 @@
 
                             <div>
                                 <label for="patientCodeFilter" class="form-label mb-1 fw-semibold">
-                                    Filter Patient Code
+                                    Filter ID Pasien
                                 </label>
 
                                 <div class="d-flex align-items-center gap-2">
@@ -29,7 +29,7 @@
                                         <select id="patientCodeFilter" name="patient_code" class="form-select"
                                             style="width: 200px;" onchange="this.form.submit()">
 
-                                            <option value="">Semua Patient Code</option>
+                                            <option value="">Semua ID Pasien</option>
 
                                             @foreach ($patientCodes as $patientCode)
                                                 <option value="{{ $patientCode }}"
@@ -65,7 +65,7 @@
                                     </span>
 
                                     <input type="text" id="searchInput" class="form-control border-start-0"
-                                        placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
+                                        placeholder="Cari Nama Pasien" value="{{ request('search') }}">
 
                                     @if (request('search'))
                                         <a href="{{ route('patients.index') }}" class="btn btn-outline-secondary">
