@@ -13,6 +13,7 @@ class PatientController extends Controller
     {
         $query = Patient::query();
 
+        // search functionality
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -21,7 +22,16 @@ class PatientController extends Controller
             });
         }
 
-        $patients = $query->latest()->paginate(10)->appends(request()->query());
+        // filter by status
+        if ($request->filled('status')) {
+          if ($request->status === 'selesai') {
+            $query->whereHas('ekgResults');
+          } elseif ($request->status === 'antrian') {
+            $query->whereDoesntHave('ekgResults');
+          }
+        }
+
+        $patients = $query->withExists('ekgResults')->paginate(10)->appends(request()->query());
 
         return view('patients.index', compact('patients'));
     }

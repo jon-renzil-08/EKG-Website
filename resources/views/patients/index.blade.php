@@ -5,25 +5,72 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h3><i class="fas fa-users me-2"></i>Daftar Pasien</h3>
-                        <div class="d-flex gap-2">
-                            <!-- Search Input -->
-                            <div class="input-group" style="width: 300px;">
-                                <span class="input-group-text bg-white">
-                                    <i class="fas fa-search text-muted" id="searchIcon"></i>
-                                </span>
-                                <input type="text" id="searchInput" class="form-control border-start-0"
-                                    placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
-                                @if (request('search'))
-                                    <a href="{{ route('patients.index') }}" class="btn btn-outline-secondary">
-                                        <i class="fas fa-times"></i>
-                                    </a>
-                                @endif
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                        <!-- Title -->
+                        <div class="d-flex align-items-center">
+                            <h3 class="mb-0">
+                                <i class="fas fa-users me-2"></i>
+                                Daftar Pasien
+                            </h3>
+                        </div>
+
+                        <!-- Filter & Action -->
+                        <div class="d-flex align-items-end gap-3 flex-wrap">
+
+                            <!-- Filter Status EKG -->
+                            <div>
+                                <label for="statusFilter" class="form-label mb-1 fw-semibold">
+                                    Filter Status EKG
+                                </label>
+
+                                <form method="GET" action="{{ url()->current() }}" class="mb-0">
+                                    <select id="statusFilter" name="status" class="form-select" style="min-width: 180px; "
+                                        onchange="this.form.submit()">
+                                        <option value="">Semua Status</option>
+
+                                        <option value="selesai" {{ request('status') == 'selesai' ? 'selected' : '' }}>
+                                            Selesai EKG
+                                        </option>
+
+                                        <option value="antrian" {{ request('status') == 'antrian' ? 'selected' : '' }}>
+                                            Dalam Antrian
+                                        </option>
+                                    </select>
+                                </form>
                             </div>
-                            <a href="{{ route('patients.create') }}" class="btn btn-primary">
-                                <i class="fas fa-plus me-2"></i>Tambah Pasien
-                            </a>
+
+                            <!-- Search -->
+                            <div>
+                                <label for="searchInput" class="form-label mb-1 fw-semibold">
+                                    Pencarian
+                                </label>
+
+                                <div class="input-group" style="width: 300px;">
+                                    <span class="input-group-text bg-white">
+                                        <i class="fas fa-search text-muted"></i>
+                                    </span>
+
+                                    <input type="text" id="searchInput" class="form-control border-start-0"
+                                        placeholder="Cari nama / kode pasien..." value="{{ request('search') }}">
+
+                                    @if (request('search'))
+                                        <a href="{{ route('patients.index') }}" class="btn btn-outline-secondary">
+                                            <i class="fas fa-times"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                            <!-- Tambah Pasien -->
+                            <div>
+                                <label class="form-label mb-1">&nbsp;</label>
+
+                                <a href="{{ route('patients.create') }}" class="btn btn-primary d-block">
+                                    <i class="fas fa-plus me-2"></i>
+                                    Tambah Pasien
+                                </a>
+                            </div>
+
                         </div>
                     </div>
                     <div class="card-body">
@@ -50,7 +97,7 @@
                                             </td>
                                             <td>
                                                 <button type="button" class="qr-cell" title="Klik untuk memperbesar"
-                                                    data-qr-name="{{$patient->patient_code }} - {{$patient->name }}">
+                                                    data-qr-name="{{ $patient->patient_code }} - {{ $patient->name }}">
                                                     {!! $patient->qr_svg !!}
                                                 </button>
                                             </td>
@@ -108,8 +155,8 @@
                                                     </button>
 
                                                     <form id="delete-form-{{ $patient->id }}"
-                                                        action="{{ route('patients.destroy', $patient->id) }}" method="POST"
-                                                        style="display:none;">
+                                                        action="{{ route('patients.destroy', $patient->id) }}"
+                                                        method="POST" style="display:none;">
                                                         @csrf
                                                         @method('DELETE')
                                                     </form>
@@ -155,7 +202,8 @@
                         <i class="fas fa-times-circle me-2"></i>
                         <span id="toastErrorMsg"></span>
                     </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"></button>
                 </div>
             </div>
         </div>
@@ -175,9 +223,9 @@
 
     <script>
         // Enable tooltips on all elements with data-bs-toggle="tooltip"
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+            tooltipTriggerList.forEach(function(tooltipTriggerEl) {
                 new bootstrap.Tooltip(tooltipTriggerEl)
             })
         })
@@ -185,10 +233,10 @@
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             // Tooltip Bootstrap
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+            tooltipTriggerList.forEach(function(tooltipTriggerEl) {
                 new bootstrap.Tooltip(tooltipTriggerEl)
             })
 
@@ -210,8 +258,8 @@
             }
 
             // Handler untuk tombol kirim
-            document.querySelectorAll('.send-to-worklist').forEach(function (button) {
-                button.addEventListener('click', function () {
+            document.querySelectorAll('.send-to-worklist').forEach(function(button) {
+                button.addEventListener('click', function() {
                     const patientId = this.getAttribute('data-id');
                     const btn = this;
 
@@ -227,15 +275,15 @@
                                     `;
 
                     fetch(`/api/send-to-worklist/${patientId}`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                        },
-                        body: JSON.stringify({
-                            id: patientId
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({
+                                id: patientId
+                            })
                         })
-                    })
                         .then(response => response.json())
                         .then(data => {
                             // Kembalikan button ke semula
@@ -265,28 +313,29 @@
 
     {{-- QR Modal Script --}}
     <script>
-        (function () {
+        (function() {
             const modal = document.getElementById('qrModal');
             const body = document.getElementById('qrModalBody');
             const title = document.getElementById('qrModalTitle');
 
             function openModal(btn) {
-                body.innerHTML = btn.innerHTML;          // salin SVG QR
+                body.innerHTML = btn.innerHTML; // salin SVG QR
                 title.textContent = btn.dataset.qrName || '';
                 modal.hidden = false;
             }
+
             function closeModal() {
                 modal.hidden = true;
                 body.innerHTML = '';
             }
 
-            document.addEventListener('click', function (e) {
+            document.addEventListener('click', function(e) {
                 const btn = e.target.closest('.qr-cell');
                 if (btn) return openModal(btn);
                 // klik area gelap atau tombol X menutup modal
                 if (e.target === modal || e.target.closest('.qr-modal__close')) closeModal();
             });
-            document.addEventListener('keydown', function (e) {
+            document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape' && !modal.hidden) closeModal();
             });
         })();
